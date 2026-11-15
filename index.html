@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuxuan Lai (来雨轩) | Homepage</title>
+<meta name="description" content="Yuxuan Lai, Associate Professor in the Department of Computer Science, School of Science and Engineering, The Open University of China. Research: natural language processing and AI for education.">
+<style>
+  :root{
+    --text:#232323; --muted:#666; --line:#e3e3e3;
+    --link:#1a5fb4; --bg:#fff; --soft:#f7f7f5; --maxw:880px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(6px);border-bottom:1px solid var(--line)}
+  nav .inner{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;height:52px}
+  nav .brand{font-weight:600;letter-spacing:.2px;margin-right:auto}
+  nav a.item{color:var(--muted);font-size:14.5px;padding:2px 0;border-bottom:2px solid transparent}
+  nav a.item:hover{color:var(--text);text-decoration:none}
+  nav a.item.active{color:var(--text);border-bottom-color:var(--text)}
+  nav a.lang{color:var(--link)}
+  main{max-width:var(--maxw);margin:0 auto;padding:0 24px 72px}
+  section{padding:34px 0 6px;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:600;letter-spacing:.3px;margin:0 0 18px}
+  h3{font-size:18px;font-weight:600;margin:24px 0 8px;color:var(--muted)}
+  .profile{display:flex;gap:32px;align-items:flex-start;padding-top:40px}
+  .avatar{flex:0 0 148px;width:148px;height:148px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:46px;color:#9a9a9a;letter-spacing:1px;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .intro{flex:1;min-width:0}
+  .intro h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:600;margin:2px 0 4px;letter-spacing:.3px}
+  .intro .role{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+  .links{font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .links span{white-space:nowrap}
+  .bio{margin-top:16px}
+  .bio p{margin:0 0 12px}
+  ul.news,ul.awards{list-style:none;margin:0;padding:0;font-size:15px}
+  ul.news li,ul.awards li{padding:6px 0;display:flex;gap:16px;border-bottom:1px dashed #eee}
+  ul.news li:last-child,ul.awards li:last-child{border-bottom:none}
+  ul.news .date,ul.awards .date{flex:0 0 92px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .pub{padding:8px 0;border-bottom:1px dashed #eee;font-size:15px}
+  .pub:last-child{border-bottom:none}
+  .pub .title{font-weight:600}
+  .pub .meta{color:var(--muted);font-size:14px}
+  .pub .venue{font-style:italic}
+  .proj{margin:0 0 10px;font-size:15px;line-height:1.8}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid #eee;vertical-align:top}
+  th{font-weight:600;font-size:13.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  td.year{white-space:nowrap;color:var(--muted);width:130px;font-variant-numeric:tabular-nums}
+  ul.service{list-style:none;margin:0;padding:0;font-size:14.5px;color:#444}
+  ul.service li{padding:5px 0}
+  footer{max-width:var(--maxw);margin:0 auto;padding:24px 24px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .note{color:var(--muted);font-size:13.5px;margin-top:10px}
+  .subnav{margin:-8px 0 18px;font-size:16px;line-height:1.9;color:#aaa}
+  .subnav a{color:var(--muted);border-bottom:1px dotted #ccc}
+  .subnav a:hover{color:var(--link);border-bottom-color:var(--link);text-decoration:none}
+.subnav.subgrid{border:none;border-collapse:collapse;width:100%}
+.subnav.subgrid td{border:none;padding:7px 8px;text-align:left;vertical-align:middle}
+  @media (max-width:640px){
+    .profile{flex-direction:column;align-items:center;text-align:center;gap:18px}
+    .links{justify-content:center}
+    nav .inner{height:auto;padding:10px 20px;gap:8px 16px}
+    nav .brand{width:100%}
+    ul.news li,ul.awards li{flex-direction:column;gap:2px}
+    ul.news .date,ul.awards .date{flex:none}
+  }
+.textbook-gallery{display:flex;flex-wrap:wrap;gap:22px 20px;margin:8px 0 4px}
+.textbook-gallery figure{margin:0;width:140px;text-align:center}
+.textbook-gallery img{display:block;width:100%;height:210px;object-fit:cover;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.textbook-gallery figcaption{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.textbook-gallery figcaption .t{display:block;font-weight:600;color:var(--text);margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="brand">Yuxuan Lai</span>
+    <a class="item" href="#about">About</a>
+    <a class="item" href="#news">News</a>
+    <a class="item" href="#teaching">Teaching</a>
+    <a class="item" href="#publications">Publications</a>
+    <a class="item" href="#funding">Funding</a>
+    <a class="item" href="#awards">Awards</a>
+    <a class="item" href="#service">Service</a>
+    <a class="item lang" href="index-zh.html">中文版 / Chinese</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="profile">
+      <div class="avatar"><img src="photo.jpg" alt="Yuxuan Lai"></div>
+      <div class="intro">
+        <h1>Yuxuan Lai <span style="font-weight:400;color:#888;font-size:20px">来雨轩</span></h1>
+        <div class="role">Associate Professor, Department of Computer Science, School of Science and Engineering<br>The Open University of China</div>
+        <div class="links">
+          <span>Email: laiyx AT ouchn.edu.cn</span>
+          <span><a href="https://scholar.google.com/citations?user=oKbXK7EAAAAJ&amp;hl=zh-CN">Google Scholar</a></span>
+          <span><a href="https://github.com/MLNLP-World/Paper-Writing-Tips">GitHub</a></span>
+          <span><a href="index-zh.html">中文版 / Chinese</a></span>
+        </div>
+        <div class="bio">
+          <p>I am an Associate Professor in the Department of Computer Science, School of Science and Engineering, at The Open University of China. I received my Ph.D. from Peking University in 2021. My research interests include natural language processing and AI for education. I have published more than 30 papers with over 800 citations, and have led several research programs including NSFC. I am a CCF Senior Member and have long served as an area chair and reviewer for conferences and journals including ACL, EMNLP, and JCIP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">2026.10</span><span>Received a <b>Highlight Poster</b> award at CCL 2026 (8 of 139 posters).</span></li>
+      <li><span class="date">2026.09</span><span>The <b>2026 Self-Initiated Research Key Program</b> of the National Research Institute for Teaching Materials (Center for Continuing Education Textbook Research), <i>Personalized Digital Textbooks for Adult Learners: Needs and Development Models</i> (PI), was approved.</span></li>
+      <li><span class="date">2026.09</span><span>The paper <i>Active Example Retrieval based In-context Learning for Chinese Essay Rhetoric Recognition</i> was <b>accepted</b> by CCL 2026 &amp; Data Intelligence journal.</span></li>
+      <li><span class="date">2026.07</span><span>Received the <b>ACL 2026 Outstanding Area Chair Award</b>.</span></li>
+      <li><span class="date">2026.05</span><span>Led the <b>Open University of China Model Course</b> <i>Network Security Technology</i>.</span></li>
+      <li><span class="date">2026.05</span><span>Led the <b>Open University of China Model Resources</b> for <i>Python Programming Fundamentals</i>.</span></li>
+      <li><span class="date">2026.04</span><span><i>LLM-assisted Construction of Question Banks</i> (PI) and <i>AI-Empowered "Learning–Practice–Support–Consolidation" Programming Education</i> (participant) were named <b>"AI + Education" Typical Application Cases</b> of The Open University of China.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ TEACHING ============ -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+
+    <h3>Public Science Lectures</h3>
+    <ul class="news">
+      <li><span class="date">2026-09-03</span><span>Decoding LLM Jargon (Part 2): From Agents to OpenClaw · <a href="https://meeting.tencent.com/crm/l53L1W3D50">Replay Link</a></span></li>
+      <li><span class="date">2026-09-01</span><span>Decoding LLM Jargon (Part 1): From Tokens to Prompts · <a href="https://meeting.tencent.com/crm/lvx9kdpDb1">Replay Link</a></span></li>
+      <li><span class="date">2026-07-02</span><span>From Exhaustive Search to Creation: How Computers Gradually Acquired Intelligence · <a href="https://meeting.tencent.com/crm/Ke1JJb5p7d">Replay Link</a></span></li>
+      <li><span class="date">2025-11-20</span><span>From Large Language Models to Agents · <a href="https://meeting.tencent.com/crm/23vQg6DO8a">Replay Link</a></span></li>
+      <li><span class="date">2024-12-19</span><span>Making LLMs Your Productivity Tool? — Assisted Programming as an Example · <a href="https://meeting.tencent.com/crm/NLWZWgbn1f">Replay Link</a></span></li>
+      <li><span class="date">2024-06-28</span><span>Large Language Models: Principles, Prompting Techniques, and the Future · <a href="https://meeting.tencent.com/cw/KP1bMW52f5">Replay Link</a></span></li>
+      <li><span class="date">2023-11-23</span><span>Guiding AI to Think: The Art of Prompting Large Language Models · <a href="http://v.ouchn.cn/live/v/XXUjnlef">Replay Link</a></span></li>
+      <li><span class="date">2023-03-30</span><span>The Past and Present of ChatGPT · <a href="http://v.ouchn.cn/live/v/dbRSESbu">Replay Link</a></span></li>
+      <li><span class="date">2022-10-17</span><span>The Brain of Modern AI: An Introduction to Deep Neural Networks · <a href="http://v.ouchn.cn/live/v/1wNxfgez">Replay Link</a></span></li>
+      <li><span class="date">2022-04-28</span><span>The Crown Jewel of AI: An Introduction to Natural Language Processing · <a href="https://meeting.tencent.com/crm/KE6aLxdpce">Replay Link</a></span></li>
+      <li><span class="date">2021-12-23</span><span>How Machines Learn · <a href="https://meeting.tencent.com/crm/KE6aLYkde9">Replay Link</a></span></li>
+    </ul>
+
+    <h3>Courses on the Smart Education of China</h3>
+    <ul class="news">
+      <li><span><a href="https://lifelong.smartedu.cn/courseDetails/578f5c97-0ee3-9366-b5ad-c1ffc9b7ba1c">AI-Assisted Python Programming Learning</a></span></li>
+      <li><span><a href="https://lifelong.smartedu.cn/courseDetails/fb29a601-7cc9-d764-6d82-94a89edd3e29">Learn AI with Dr. Lai</a> (Micro-lecture series also available on <a href="https://space.bilibili.com/637658470/lists/4110601">Bilibili</a>)</span></li>
+    </ul>
+
+    <h3>Courses Taught</h3>
+    <ul class="news">
+      <li><span><b>"Computer Organization"</b> · Spring 2022 – present · Computer Science and Technology major</span></li>
+      <li><span><b>"Network Security Technology"</b> · Spring 2023 – present · Computer Networking major</span></li>
+      <li><span><b>"Data Structures (Undergraduate)"</b> · Spring 2023 – present · Computer Science and Technology major</span></li>
+      <li><span><b>"Python Programming Fundamentals"</b> · Spring 2024 – present · Big Data Technology major</span></li>
+      <li><span><b>"Python Programming Methods"</b> · Fall 2024 – present · Artificial Intelligence major</span></li>
+      <li><span><b>"Comprehensive Big Data Technology Practicum"</b> · Spring 2024 – present · Big Data Technology major</span></li>
+      <li><span><b>"Big Data Technology Graduation Design"</b> · Spring 2024 – present · Big Data Technology major</span></li>
+      <li><span><b>"Big Data Preprocessing"</b> · Spring 2022 – Spring 2023 · Data Science and Big Data Technology major</span></li>
+      <li><span><b>"Introduction to Computers"</b> · Fall 2022 – Fall 2025 · Computer Science and Technology major</span></li>
+    </ul>
+  
+    <h3>Published Textbooks</h3>
+    <div class="textbook-gallery">
+      <figure><img src="images/textbooks/net-security.png" alt="Network Security Technology cover"><figcaption><span class="t">Network Security Technology</span>Contributor &middot; 14th Five-Year National Vocational Education Planning Textbook &middot; 2023.1</figcaption></figure>
+      <figure><img src="images/textbooks/python-basics.png" alt="Python Programming Fundamentals cover"><figcaption><span class="t">Python Programming Fundamentals</span>Associate Editor &middot; 2024.1</figcaption></figure>
+      <figure><img src="images/textbooks/computer-app-basics.png" alt="Computer Application Fundamentals (XinChuang Edition) cover"><figcaption><span class="t">Computer Application Fundamentals (XinChuang Edition)</span>Contributor &middot; 2025.1</figcaption></figure>
+      <figure><img src="images/textbooks/data-structures.png" alt="Data Structures cover"><figcaption><span class="t">Data Structures</span>Organized &amp; written by the OUC Data Structures Course Group &middot; 2026.1</figcaption></figure>
+      <figure><img src="images/textbooks/computer-organization.png" alt="Computer Organization cover"><figcaption><span class="t">Computer Organization</span>Contributor &middot; 2026.1</figcaption></figure>
+      <figure><img src="images/textbooks/ai-topics.png" alt="Topics in Artificial Intelligence cover"><figcaption><span class="t">Topics in Artificial Intelligence major</span>Associate Editor &middot; 2026.9</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <table class="subnav subgrid">
+  <tr>
+    <td><a href="#pub-llm">LLMs &amp; Agents (2024 – present)</a></td>
+    <td><a href="#pub-edu">AI for Education (2023 – present)</a></td>
+    <td><a href="#pub-plm">Pre-trained LMs (2021 – 2023)</a></td>
+  </tr>
+  <tr>
+    <td><a href="#pub-qa">Question Answering (2016 – 2023)</a></td>
+    <td><a href="#pub-fact">Fact Extraction (2019 – 2023)</a></td>
+    <td><a href="#pub-ie">Information Extraction (2018 – 2022)</a></td>
+  </tr>
+</table>
+    <p class="note" style="margin-top:-8px"><a href="https://scholar.google.com/citations?user=oKbXK7EAAAAJ&amp;hl=zh-CN">Google Scholar</a></p>
+
+    <h3 id="pub-llm">Large Language Models &amp; Agents (2024 – present)</h3>
+    <div class="pub"><div class="title"><a href="https://doi.org/10.3724/2096-7004.di.2026.0370">Active Example Retrieval based In-context Learning for Chinese Essay Rhetoric Recognition</a></div><div class="meta"><b>Yuxuan Lai</b>, Yidan Wang, Qingchun Bai* · <span class="venue">CCL 2026 / Data Intelligence</span>, 2026</div></div>
+    <div class="pub"><div class="title"><a href="http://jcip.cipsc.org.cn/cn/article/id/zwxxxb_3927">Chinese Figure of Speech Recognition and Understanding Based on Prompt Engineering</a></div><div class="meta"><b>Yuxuan Lai</b>*, Xiajing Wang, Wenpeng Hu · <span class="venue">Journal of Chinese Information Processing</span>, 39(6): 22–34, 2025</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2025.ccl-2.53/">System Report for CCL25-Eval Task 11: Aesthetic Assessment of Chinese Handwritings Based on Vision Language Models</a></div><div class="meta">Chen Zheng, <b>Yuxuan Lai</b>, Haoyang Lu, Wentao Ma, Jitao Yang, Jian Wang · <span class="venue">CCL</span>, 2025</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2025.ccl-2.27/">System Report for CCL25-Eval Task 6: Chinese Essay Rhetoric Recognition Using LoRA, In-context Learning and Model Ensemble</a></div><div class="meta"><b>Yuxuan Lai</b>*, Xiajing Wang, Chen Zheng · <span class="venue">CCL</span>, 2025</div></div>
+    <div class="pub"><div class="title"><a href="http://jcip.cipsc.org.cn/cn/article/id/zwxxxb_3842">Exam Question Generation Based on Large Language Models and Retrieval-Augmentation Techniques</a></div><div class="meta"><b>Yuxuan Lai</b>*, Yidan Wang, Li Wang · <span class="venue">Journal of Chinese Information Processing</span>, 38(12): 148–158, 2024</div></div>
+    <div class="pub"><div class="title"><a href="https://link.springer.com/chapter/10.1007/978-981-97-9443-0_43">Instruct Large Language Models to Generate Scientific Literature Survey Step by Step</a></div><div class="meta"><b>Yuxuan Lai</b>*, Yupeng Wu, Yidan Wang, Wenpeng Hu, Chen Zheng · <span class="venue">NLPCC</span>, 2024</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2024.emnlp-main.896.pdf">Leveraging Large Language Models for NLG Evaluation: Advances and Challenges</a></div><div class="meta">Zhen Li, Xiaohan Xu, Tao Shen, Can Xu, Jia-Chen Gu, <b>Yuxuan Lai</b>, Chongyang Tao*, Shuai Ma · <span class="venue">EMNLP</span>, 2024</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2024.findings-emnlp.968.pdf">Chain of Condition: Construct, Verify and Solve Conditions for Conditional Question Answering</a></div><div class="meta">Jiuheng Lin, <b>Yuxuan Lai</b>, Yansong Feng* · <span class="venue">Findings of EMNLP</span>, 2024</div></div>
+
+    <h3 id="pub-edu">AI for Education (2023 – present)</h3>
+    <div class="pub"><div class="title"><a href="https://doi.org/10.1007/s44336-026-00047-y">What makes an LLM a tutor? A component-centric survey of LLM-based and agentic tutoring systems</a></div><div class="meta">Qingchun Bai, Jie Zhou, Qin Chen, <b>Yuxuan Lai</b>, Junru Zhu, Tianzhen Yu, Yanyun Zhong, Qiang Shi* · <span class="venue">Vicinagearth</span>, 3: 16, 2026</div></div>
+    <div class="pub"><div class="title"><a href="https://doi.org/10.1016/j.caeai.2026.100568">Opening the blackbox of LLM-based automated essay scoring: Insights into feature weighting patterns and score validity</a></div><div class="meta">Manru Wang, Yihan Chen, Xiaoting Huang*, <b>Yuxuan Lai</b> · <span class="venue">Computers and Education: Artificial Intelligence major</span>, 10: 100568, 2026</div></div>
+    <div class="pub"><div class="title"><a href="https://link.springer.com/chapter/10.1007/978-981-97-9443-0_12">Improving Multilingual Temporal Answering Grounding in Single Video via LLM-Based Translation and OCR Enhancement</a></div><div class="meta">Huan Zhang, Chen Zheng, Yuanjing He, Yan Zhao, <b>Yuxuan Lai</b>* · <span class="venue">NLPCC</span>, 2024</div></div>
+    <div class="pub"><div class="title"><a href="https://ieeexplore.ieee.org/abstract/document/10746452">Innovations in Online Learning Analytics: A Review of Recent Research and Emerging Trends</a></div><div class="meta">Yidan Wang, <b>Yuxuan Lai</b>, Xiaoran Huang* · <span class="venue">IEEE Access</span>, 2024</div></div>
+    <div class="pub"><div class="title"><a href="https://wap.cnki.net/touch/web/Journal/Article/XJJS202411002.html">Large Language Model Assisting Teaching Evaluation in Online Learning Scenarios</a></div><div class="meta">Huan Zhang, Chen Zheng, Yan Zhao, Yuanjing He, <b>Yuxuan Lai</b>* · <span class="venue">Modern Educational Technology</span>, 34(11): 15–26, 2024</div></div>
+    <div class="pub"><div class="title"><a href="https://link.springer.com/chapter/10.1007/978-3-031-44699-3_27">Improving the Generalization Ability in Essay Coherence Evaluation Through Monotonic Constraints</a></div><div class="meta">Chen Zheng*, Huan Zhang, Yan Zhao, <b>Yuxuan Lai</b> · <span class="venue">NLPCC</span>, 2023</div></div>
+    <div class="pub"><div class="title"><a href="https://link.springer.com/chapter/10.1007/978-981-99-8255-4_10">Emerging Techniques for Online Learning Analytics</a></div><div class="meta">Yidan Wang*, Xiaoran Huang, Qijing Yu, <b>Yuxuan Lai</b> · <span class="venue">International Conference on Technology in Education</span>, 2023</div></div>
+
+    <h3 id="pub-plm">Pre-trained Language Models (2021 – 2023)</h3>
+    <div class="pub"><div class="title"><a href="https://arxiv.org/abs/2309.15516">Teaching Text-to-Image Models to Communicate in Dialog</a></div><div class="meta">Xiaowen Sun, Jiazhan Feng, Yuxuan Wang, <b>Yuxuan Lai</b>, Xingyu Shen, Dongyan Zhao · <span class="venue">arXiv:2309.15516</span>, 2023</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2022.findings-acl.269.pdf">Event Transition Planning for Open-ended Text Generation</a></div><div class="meta">Qintong Li, Piji Li, Wei Bi, Zhaochun Ren, <b>Yuxuan Lai</b>*, Lingpeng Kong · <span class="venue">Findings of ACL</span>, 2022</div></div>
+    <div class="pub"><div class="title"><a href="https://arxiv.org/abs/2104.07204">Lattice-BERT: Leveraging Multi-Granularity Representations in Chinese Pre-trained Language Models</a></div><div class="meta"><b>Yuxuan Lai</b>, Yijia Liu, Yansong Feng*, Songfang Huang, Dongyan Zhao · <span class="venue">NAACL</span>, 2021</div></div>
+
+    <h3 id="pub-qa">Question Answering (2016 – 2023, Ph.D. dissertation direction)</h3>
+    <div class="pub"><div class="title"><a href="https://arxiv.org/abs/2306.00435">How Many Answers Should I Give? An Empirical Study of Multi-Answer Reading Comprehension</a></div><div class="meta">Chen Zhang, Jiuheng Lin, Xiao Liu, <b>Yuxuan Lai</b>, Yansong Feng*, Dongyan Zhao · <span class="venue">Findings of ACL</span>, 2023</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2023.findings-eacl.185.pdf">Cross-Lingual Question Answering over Knowledge Base as Reading Comprehension</a></div><div class="meta">Chen Zhang, <b>Yuxuan Lai</b>, Yansong Feng*, Xingyu Shen, Haowei Du, Dongyan Zhao · <span class="venue">Findings of EACL</span>, 2023</div></div>
+    <div class="pub"><div class="title"><a href="https://arxiv.org/abs/2106.01024">Why Machine Reading Comprehension Models Learn Shortcuts?</a></div><div class="meta"><b>Yuxuan Lai</b>, Chen Zhang, Yansong Feng*, Quzhe Huang, Dongyan Zhao · <span class="venue">Findings of ACL</span>, 2021</div></div>
+    <div class="pub"><div class="title"><a href="https://www.sciencedirect.com/science/article/pii/S2666651021000292">A Review of Deep Learning in Question Answering over Knowledge Bases</a></div><div class="meta">Chen Zhang, <b>Yuxuan Lai</b>, Yansong Feng*, Dongyan Zhao · <span class="venue">AI Open</span>, 2: 205–215, 2021</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2021.findings-emnlp.255/">Extract, Integrate, Compete: Towards Verification Style Reading Comprehension</a></div><div class="meta">Chen Zhang, <b>Yuxuan Lai</b>, Yansong Feng*, Dongyan Zhao · <span class="venue">Findings of EMNLP</span>, 2021</div></div>
+    <div class="pub"><div class="title"><a href="https://arxiv.org/abs/2006.13071">Domain Adaptation for Semantic Parsing</a></div><div class="meta">Zechang Li, <b>Yuxuan Lai</b>, Yansong Feng*, Dongyan Zhao · <span class="venue">IJCAI</span>, 2020</div></div>
+    <div class="pub"><div class="title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/4633">Lattice CNNs for Matching Based Chinese Question Answering</a></div><div class="meta"><b>Yuxuan Lai</b>, Yansong Feng*, Xiaohan Yu, Zheng Wang, Kun Xu, Dongyan Zhao · <span class="venue">AAAI</span>, 2019</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/N19-1301/">Enhancing Key-Value Memory Neural Networks for Knowledge Based Question Answering</a></div><div class="meta">Kun Xu, <b>Yuxuan Lai</b>, Yansong Feng, Zhiguo Wang · <span class="venue">NAACL</span>, 2019</div></div>
+    <div class="pub"><div class="title"><a href="https://arxiv.org/abs/1909.00574">A Sketch-Based System for Semantic Parsing</a></div><div class="meta">Zechang Li, <b>Yuxuan Lai</b>, Yuxi Xie, Yansong Feng*, Dongyan Zhao · <span class="venue">NLPCC</span>, 2019</div></div>
+    <div class="pub"><div class="title"><a href="https://link.springer.com/chapter/10.1007/978-3-319-73618-1_11">A Chinese Question Answering System for Single-Relation Factoid Questions</a></div><div class="meta"><b>Yuxuan Lai</b>*, Yanyan Jia, Yang Lin, Yansong Feng, Dongyan Zhao · <span class="venue">NLPCC</span>, 2017 · 1st place in the Chinese KBQA task</div></div>
+    <div class="pub"><div class="title"><a href="https://link.springer.com/chapter/10.1007/978-3-319-50496-4_65">Open Domain Question Answering System Based on Knowledge Base</a></div><div class="meta"><b>Yuxuan Lai</b>, Yang Lin, Jiahao Chen, Yansong Feng*, Dongyan Zhao · <span class="venue">NLPCC</span>, 2016 · 1st place in the Chinese KBQA task</div></div>
+    <div class="pub"><div class="title"><a href="http://research.nii.ac.jp/ntcir/workshop/OnlineProceedings12/pdf/ntcir/QALAB/12-NTCIR12-QALAB-LuoB.pdf">Multi-choice Question Answering System of WIP at NTCIR-12 QA Lab-2</a></div><div class="meta">Bingfeng Luo, <b>Yuxuan Lai</b>, Lili Yao, Yansong Feng, Dongyan Zhao · <span class="venue">NTCIR-12</span>, 2016</div></div>
+
+    <h3 id="pub-fact">Fact Extraction &amp; Verification (2019 – 2023)</h3>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2023.eacl-main.82.pdf">UNIFEE: Unified Evidence Extraction for Fact Verification</a></div><div class="meta">Nan Hu, Zirui Wu, <b>Yuxuan Lai</b>, Chen Zhang, Yansong Feng · <span class="venue">EACL</span>, 2023</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2022.naacl-main.384/">Dual-Channel Evidence Fusion for Fact Verification over Texts and Tables</a></div><div class="meta">Nan Hu, Zirui Wu, <b>Yuxuan Lai</b>, Xiao Liu, Yansong Feng · <span class="venue">NAACL</span>, 2022</div></div>
+    <div class="pub"><div class="title"><a href="http://tcci.ccf.org.cn/conference/2019/papers/344.pdf">Evidence Distilling for Fact Extraction and Verification</a></div><div class="meta">Yang Lin, Pengyu Huang, <b>Yuxuan Lai</b>, Yansong Feng, Dongyan Zhao · <span class="venue">NLPCC</span>, 2019</div></div>
+
+    <h3 id="pub-ie">Information Extraction (2018 – 2022)</h3>
+    <div class="pub"><div class="title"><a href="http://jcip.cipsc.org.cn/cn/article/id/zwxxxb_3366">Natural Language Understanding for Legal Text: A Review</a></div><div class="meta">Zhenwei An, <b>Yuxuan Lai</b>, Yansong Feng* · <span class="venue">Journal of Chinese Information Processing</span>, 36(8): 1–11, 2022 (literature review)</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/2021.acl-short.126/">Three Sentences Are All You Need: Local Path Enhanced Document Relation Extraction</a></div><div class="meta">Quzhe Huang, Shengqi Zhu, Yansong Feng*, Yuan Ye, <b>Yuxuan Lai</b>, Dongyan Zhao · <span class="venue">ACL</span>, 2021</div></div>
+    <div class="pub"><div class="title"><a href="https://arxiv.org/abs/1911.11493">Integrating Relation Constraints with Neural Relation Extractors</a></div><div class="meta">Yuan Ye, Yansong Feng*, Yanyan Jia, <b>Yuxuan Lai</b>, Bingfeng Luo, Dongyan Zhao · <span class="venue">AAAI</span>, 2020</div></div>
+    <div class="pub"><div class="title"><a href="https://aclanthology.org/P18-2070/">Modeling Discourse Cohesion for Discourse Parsing via Memory Network</a></div><div class="meta">Yanyan Jia, Yuan Ye, Yansong Feng, <b>Yuxuan Lai</b>, Rui Yan, Dongyan Zhao · <span class="venue">ACL</span>, 2018</div></div>
+  </section>
+
+  <!-- ============ FUNDING ============ -->
+  <section id="funding">
+    <h2>Funding</h2>
+    <p class="proj">2026.09 – 2028.04 · PI for the 2026 Self-Initiated Research Key Program of the National Research Institute for Teaching Materials (NRITM), Center for Continuing Education Textbook Research · "Personalized Digital Textbooks for Adult Learners: Needs and Development Models" (ongoing).</p>
+    <p class="proj">2025.01 – 2026.12 · PI for the 2024 Innovation Fund of the Engineering Research Center of Integration and Application of Digital Learning Technology, Ministry of Education · "Key Technologies for Constructing Online Learning Resources Based on Generative Large Language Models" (ongoing).</p>
+    <p class="proj">2023.01 – 2025.12 · PI for the Young Scientists Fund (Category C) of the National Natural Science Foundation of China · "Key Technologies of Human–Machine Dialogue Based on Domain Knowledge Pre-training" (completed).</p>
+    <p class="proj">2023.01 – 2024.05 · PI for the Young Scholars Research Program of The Open University of China · "Intelligent Assisted Exam Question Authoring" (completed).</p>
+    <p class="proj">2022.11 – 2024.01 · PI for the 2022 Innovation Fund of the Engineering Research Center of Integration and Application of Digital Learning Technology, Ministry of Education · "Deep Neural Network-Based Methods for Detecting Similar Questions" (completed).</p>
+  </section>
+
+  <!-- ============ AWARDS ============ -->
+  <section id="awards">
+    <h2>Awards &amp; Honors</h2>
+    <p class="subnav"><a href="#award-eval">Evaluation Competitions</a> · <a href="#award-teach">Teaching &amp; Innovation</a> · <a href="#award-other">Other Honors</a></p>
+    <h3 id="award-eval">Technical Evaluation Competitions</h3>
+    <ul class="awards">
+      <li><span class="date">2025</span><span><b>First Prize</b>, CCL 2025 — The Second Chinese Essay Rhetoric Recognition Evaluation</span></li>
+      <li><span class="date">2025</span><span><b>Third Prize</b>, CCL 2025 — Evaluation of the Quality of Handwritten Chinese Characters</span></li>
+      <li><span class="date">2024</span><span><b>3rd Place</b>, NLPCC 2024 — Scientific Literature Survey Generation</span></li>
+      <li><span class="date">2024</span><span><b>1st Place</b>, NLPCC 2024 Shared Task 7 — Multilingual Medical Instructional Video Question Answering Challenge, Track 1: Multilingual Temporal Answering Grounding in Single Video (mTAGSV)</span></li>
+      <li><span class="date">2023</span><span><b>1st Place</b>, NLPCC 2023 Shared Task 7 — Chinese Essay Discourse Coherence Evaluation, Track 3: Paragraph Logical Relation Recognition (PLRR)</span></li>
+      <li><span class="date">2023</span><span><b>1st Place</b>, NLPCC 2023 Shared Task 7 — Chinese Essay Discourse Coherence Evaluation, Track 4: Sentence Logical Relation Recognition (SLRR)</span></li>
+      <li><span class="date">2019</span><span><b>1st Place</b>, NLPCC 2019 — Open Domain Semantic Parsing</span></li>
+      <li><span class="date">2017</span><span><b>1st Place</b>, NLPCC 2017 — Chinese Knowledge Base Question Answering</span></li>
+      <li><span class="date">2016</span><span><b>1st Place</b>, NLPCC 2016 — Chinese Knowledge Base Question Answering</span></li>
+      <li><span class="date">2016</span><span><b>3rd Place</b>, NTCIR-12 QA Lab-2 — History Subject Multiple-Choice Question Answering</span></li>
+    </ul>
+
+    <h3 id="award-teach">Teaching &amp; Educational Innovation</h3>
+    <ul class="awards">
+      <li><span class="date">2026.05</span><span><b>Model Course</b> (Network Security Technology) and <b>Model Resources</b> (Python Programming Fundamentals), teaching reform programs of The Open University of China</span></li>
+      <li><span class="date">2026.04</span><span>Two <b>"AI + Education" Typical Application Cases</b> of The Open University of China: "LLM-assisted Construction of Question Banks" (PI) and "AI-Empowered &quot;Learning–Practice–Support–Consolidation&quot; Programming Education" (participant)</span></li>
+      <li><span class="date">2025.12</span><span><b>Merit Award</b>, <b>7th National Blended Teaching & Learning Innovation Contest</b> organized by CHED and China Electronics Education Society — Introduction to Artificial Intelligence</span></li>
+      <li><span class="date">2025.11</span><span><b>3rd Prize</b>, AI-Empowered Online Teaching Innovation Contest (organized by the China Association for Educational Technology) — interactive learning resources track ("AI-Assisted Python Programming Interactive Learning Resource")</span></li>
+      <li><span class="date">2025.10</span><span><b>2nd Prize</b> for Outstanding Case, Artificial Intelligence Education Conference of China (AIEC) (organized by the National Research Association of Computer Education): "Case of Hierarchical Visualization Analysis of Convolutional Neural Networks — Taking Handwritten Digit Recognition as an Example"</span></li>
+      <li><span class="date">2025.09</span><span><b>2nd Prize</b>, Teaching Achievement Awards of The Open University of China: "AI-Empowered Learning Resource Development for Open Education" (first completer)</span></li>
+      <li><span class="date">2025.09</span><span><b>2nd Prize</b>, Teaching Achievement Awards of The Open University of China: "&#39;Four-Dimensional Collaboration and Dual-Chain Drive&#39;: Innovation System for AI General Education Courses in the New Engineering Context" (fifth completer)</span></li>
+      <li><span class="date">2025.04</span><span><b>Grand Prize</b>, Programming Education Conference of China (PECC) (organized by the National Research Association of Computer Education) — programming practical training case "LLM-assisted Python Programming: Visualizing Charts"</span></li>
+      <li><span class="date">2024.05</span><span>Two <b>Quality Courses</b>, 1st Call for International Digital Courses in Higher Education (organized by the China-ASEAN Digital Education Alliance Secretariat and the MOE Engineering Research Center for Digital Learning Technology Integration and Application): "AI in Everyday Life" (PI) and "Installation of Galaxy Kylin Server Operating System" (participant)</span></li>
+      <li><span class="date">2023.06</span><span><b>3rd Prize</b>, 2nd Teaching Skills Competition of The Open University of China</span></li>
+      <li><span class="date">2023.04</span><span><b>2nd Prize</b>, Beijing Higher Education Association (Computer Education Research Branch) teaching demonstration</span></li>
+    </ul>
+
+    <h3 id="award-other">Other Honors</h3>
+    <ul class="awards">
+      <li><span class="date">2026.10</span><span><b>Highlight Poster</b>, CCL 2026 — "Active Example Retrieval based In-context Learning for Chinese Essay Rhetoric Recognition" (award ratio 8:139)</span></li>
+      <li><span class="date">2026.07</span><span><b>Outstanding Area Chair Award</b>, ACL 2026</span></li>
+      <li><span class="date">2024.11</span><span><b>Outstanding Poster</b>, CIPS-LMG 2024 (CIPS Large Model &amp; Generation Committee) — "LLM-based Online Teaching Support System" (award ratio 9:91)</span></li>
+      <li><span class="date">2019.11</span><span><b>Outstanding Reviewer Award</b>, EMNLP 2019</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ SERVICE ============ -->
+  <section id="service">
+    <h2>Academic Service</h2>
+    <ul class="service">
+      <li><b>Area Chair</b> (ACL ARR Area Editor): ACL 2024, 2026; EMNLP 2024–2026; NAACL 2025–2026; CCL 2024; NLPCC 2024–2025 (LLMs &amp; Agents).</li>
+      <li><b>Conference reviewer / PC member</b>: ACL 2019–2026, EMNLP 2019–2022 &amp; 2024–2026, AAAI 2020–2023, IJCAI 2021–2024, NAACL 2021–2022 &amp; 2024, COLM 2024–2026, COLING 2018, CCL 2019, CCKS 2024–2025, NLPCC 2021–2023 &amp; 2026; ACL / EMNLP / AACL Demo and SRW tracks.</li>
+      <li><b>Journal reviewer</b>: Computational Linguistics, ACM TALLIP, IEEE TASLP, Data Intelligence, Neural Computing, Journal of Chinese Information Processing, Journal of Fujian Normal University.</li>
+      <li><b>Editorial &amp; committee roles</b>: Member, Youth Working Committee of the Academic Committee, The Open University of China; CCF Senior Member; Executive Committee Member, CCF Technical Committee on Natural Language Processing; Member, CIPS Committee on Large Models &amp; Generation; Member, CIPS Youth Working Committee; Responsible Editor, Journal of Chinese Information Processing (2023.11, 2024.9, 2025.7, 2026.4); Editorial Board Member, AI Subcommittee of the 4th National Committee for Computer Science &amp; Technology Terminology (2025.10–2030.9); Adjunct Researcher, Engineering Research Center of Integration and Application of Digital Learning Technology, Ministry of Education (2024.7–2026.6).</li>
+      <li><b>Conference organization</b>: NLPCC 2024 Oral Session Chair (LLM &amp; Agent), NLPCC 2025 Oral Session Chair (Information Extraction), MLNLP 2024 Publicity Chair.</li>
+      <li><b>Open-source community service</b>: Co-founder of <a href="https://github.com/MLNLP-World/Paper-Writing-Tips">Paper-Writing-Tips</a>, a community resource on academic writing with 4.8k+ GitHub stars.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Yuxuan Lai · Last updated: November 2026 · <a href="index-zh.html">中文版 / Chinese</a></span>
+  <!-- Built with plain HTML & CSS, no external dependencies -->
+</footer>
+
+<script>
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a.item:not(.lang)'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var pos = window.scrollY + 90, current = 0;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= pos) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
