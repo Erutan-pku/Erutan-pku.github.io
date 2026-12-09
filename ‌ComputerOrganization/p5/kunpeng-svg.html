@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>模块三：前沿升华 —— 鲲鹏920微架构降维解剖</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #030712; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        
+        /* 顶部导航 */
+        .top-bar { height: 56px; background-color: #0b1329; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; padding: 0 25px; z-index: 10; }
+        .logo { font-size: 17px; font-weight: bold; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+        .chip-badge-btn { background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .chip-badge-btn:hover { background: #38bdf8; color: #0b1329; }
+
+        /* 主体分屏 */
+        .main-content { display: flex; flex: 1; overflow: hidden; padding: 15px; gap: 15px; }
+        
+        /* 左侧：蓝图交互区 */
+        .blueprint-panel { flex: 62; background: #070d1e; border: 1px solid #1e293b; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .panel-header { padding: 12px 18px; background: rgba(11, 19, 41, 0.9); border-bottom: 1px solid #1e293b; font-weight: bold; color: #94a3b8; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .pulse-dot { width: 8px; height: 8px; background-color: #39ff14; border-radius: 50%; box-shadow: 0 0 8px #39ff14; display: inline-block; margin-right: 6px; }
+        
+        .svg-scroll-container { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: center; padding: 10px; }
+        svg { width: 100%; height: 100%; max-height: 850px; }
+
+        /* SVG 样式与色彩体系 */
+        .svg-bg-outer { fill: #0a1128; stroke: #334155; stroke-width: 1.5; }
+        .svg-block { cursor: pointer; }
+        .svg-block:hover > rect { filter: brightness(1.25); stroke-width: 2 !important; }
+        .svg-block.active > rect { stroke: #39ff14 !important; stroke-width: 2.5 !important; filter: drop-shadow(0 0 8px rgba(57,255,20,0.5)); }
+
+        .c-yellow > rect { fill: rgba(234, 179, 8, 0.12); stroke: #eab308; stroke-width: 1.5; transition: all 0.25s ease; }
+        .c-green > rect  { fill: rgba(34, 197, 94, 0.12); stroke: #22c55e; stroke-width: 1.5; transition: all 0.25s ease; }
+        .c-orange > rect { fill: rgba(249, 115, 22, 0.12); stroke: #f97316; stroke-width: 1.5; transition: all 0.25s ease; }
+        .c-red > rect    { fill: rgba(239, 68, 68, 0.12); stroke: #ef4444; stroke-width: 1.5; transition: all 0.25s ease; }
+        .c-blue > rect   { fill: rgba(14, 165, 233, 0.12); stroke: #0ea5e9; stroke-width: 1.5; transition: all 0.25s ease; }
+        .c-gray > rect   { fill: rgba(100, 116, 139, 0.15); stroke: #64748b; stroke-width: 1.5; transition: all 0.25s ease; }
+        
+        .c-dark { fill: #0f172a; stroke: #334155; stroke-width: 1; }
+
+        /* 强制抗锯齿与禁止文字描边 */
+        text { stroke: none !important; filter: none !important; text-rendering: optimizeLegibility; pointer-events: none; }
+        .svg-text-title { fill: #f8fafc; font-size: 13px; font-weight: bold; }
+        .svg-text-sub   { fill: #cbd5e1; font-size: 11px; }
+        .svg-text-micro { fill: #94a3b8; font-size: 10px; }
+        
+        .svg-bus { fill: none; stroke: #475569; stroke-width: 1.5; marker-end: url(#arrow-gray); }
+
+        /* 右侧：AI 伴学区 */
+        .ai-panel { flex: 38; background-color: #0b1329; border: 1px solid #1e293b; border-radius: 10px; display: flex; flex-direction: column; }
+        .chat-stream { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        
+        .msg { max-width: 92%; display: flex; flex-direction: column; gap: 4px; }
+        .msg.ai { align-self: flex-start; }
+        .msg.user { align-self: flex-end; align-items: flex-end; }
+        
+        .bubble { padding: 12px 15px; border-radius: 10px; font-size: 13.5px; line-height: 1.6; }
+        .msg.ai .bubble { background: #131f37; border: 1px solid #1e293b; color: #f1f5f9; border-top-left-radius: 2px; }
+        .msg.user .bubble { background: rgba(56, 189, 248, 0.2); border: 1px solid #38bdf8; color: #bae6fd; border-top-right-radius: 2px; }
+        
+        .prompts-zone { padding: 12px 15px; border-top: 1px solid #1e293b; background: rgba(11, 19, 41, 0.95); }
+        .prompts-title { font-size: 11px; color: #64748b; margin-bottom: 8px; font-weight: bold; }
+        .prompts-container { display: flex; flex-wrap: wrap; gap: 6px; }
+        .prompt-btn { background: #131f37; color: #94a3b8; border: 1px solid #334155; padding: 6px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; transition: 0.2s; }
+        .prompt-btn:hover { background: #38bdf8; color: #030712; border-color: #38bdf8; font-weight: bold; }
+
+        /* 弹窗：鲲鹏 920 芯片档案卡 */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 100; transition: opacity 0.3s; }
+        .modal-overlay.hide { opacity: 0; pointer-events: none; }
+        .chip-modal { width: 560px; background: #0b1329; border: 1px solid #38bdf8; border-radius: 12px; box-shadow: 0 0 30px rgba(56,189,248,0.25); overflow: hidden; }
+        .modal-header { padding: 15px 20px; background: rgba(56, 189, 248, 0.1); border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: 20px; font-size: 13.5px; line-height: 1.7; color: #cbd5e1; }
+        .chip-grid-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; }
+        .spec-box { background: #131f37; border: 1px solid #1e293b; border-radius: 6px; padding: 10px; text-align: center; }
+        .spec-val { font-size: 16px; font-weight: bold; color: #38bdf8; }
+        .spec-lbl { font-size: 11px; color: #64748b; margin-top: 3px; }
+        .modal-footer { padding: 12px 20px; border-top: 1px solid #1e293b; display: flex; justify-content: flex-end; }
+        .btn-enter { background: #38bdf8; color: #030712; border: none; padding: 8px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="logo">🧬 模块三：前沿升华 —— 鲲鹏 920 微架构探秘</div>
+        <button class="chip-badge-btn" onclick="openModal()">📑 查看鲲鹏 920 档案</button>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="chip-modal">
+        <div class="chip-modal">
+            <div class="modal-header">
+                <div style="font-weight: bold; color: #38bdf8; font-size: 15px;">🇨🇳 国产芯片标杆：华为鲲鹏 920 (Kunpeng 920)</div>
+                <span style="cursor: pointer; color: #94a3b8; font-weight: bold;" onclick="closeModal()">✕</span>
+            </div>
+            <div class="modal-body">
+                鲲鹏 920 是华为自主研发的高性能 ARM 架构服务器芯片，面向云计算、大数据等高吞吐场景。<br>
+                其核心搭载了自主设计的 <b>TaiShan V110 内核</b>，彻底突破了传统 4 段单流水线的瓶颈，引入了超标量（多发射）与乱序执行技术。
+                
+                <div class="chip-grid-specs">
+                    <div class="spec-box"><div class="spec-val">7 nm</div><div class="spec-lbl">先进制程工艺</div></div>
+                    <div class="spec-box"><div class="spec-val">64 核 / 2.6GHz</div><div class="spec-lbl">高密算力阵列</div></div>
+                    <div class="spec-box"><div class="spec-val">TaiShan V110</div><div class="spec-lbl">乱序超标量内核</div></div>
+                </div>
+                接下去，我们将以 TaiShan 内核的完整架构图为蓝本，点击剖析现代处理器的精密解法。
+            </div>
+            <div class="modal-footer">
+                <button class="btn-enter" onclick="closeModal()">🚀 开始解剖微架构</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="blueprint-panel">
+            <div class="panel-header">
+                <div><span class="pulse-dot"></span>TaiShan V110 内核架构全景拓扑</div>
+                <div style="font-size: 12px; color: #64748b;">点击任意色块部件进行降维解剖</div>
+            </div>
+            
+            <div class="svg-scroll-container">
+                <svg viewBox="0 0 920 620" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                        </marker>
+                    </defs>
+
+                    <rect x="25" y="15" width="870" height="590" class="svg-bg-outer" rx="8"/>
+
+                    <!-- 1. 顶部辅助部件 -->
+                    <g class="svg-block c-yellow" id="mod-other" onclick="probe('mod-other', '顶部辅助系统')">
+                        <rect x="110" y="30" width="760" height="65" rx="4"/>
+                        <text x="830" y="80" class="svg-text-micro" fill="#eab308">其他部件</text>
+                        <rect x="130" y="42" width="100" height="42" class="c-dark" rx="3"/>
+                        <text x="180" y="66" class="svg-text-micro" text-anchor="middle">调试及 CTI / 跟踪</text>
+                        <rect x="340" y="42" width="70" height="42" class="c-dark" rx="3"/>
+                        <text x="375" y="66" class="svg-text-micro" text-anchor="middle">通用定时器</text>
+                        <rect x="460" y="42" width="130" height="42" class="c-dark" rx="3"/>
+                        <text x="525" y="66" class="svg-text-micro" text-anchor="middle">通用中断控制器 CPU 接口</text>
+                    </g>
+
+                    <!-- 1.5 【新增补齐】本地调试与监控模块 (Debug/ETM/PMU) -->
+                    <g class="svg-block c-gray" id="mod-debug-local" onclick="probe('mod-debug-local', '本地调试与性能监控单元 (PMU)')">
+                        <!-- 绘制外框与三个子单元 -->
+                        <rect x="220" y="145" width="150" height="35" rx="3"/>
+                        <rect x="220" y="145" width="50" height="35" class="c-dark" rx="2"/><text x="245" y="166" class="svg-text-micro" text-anchor="middle">调试</text>
+                        <rect x="270" y="145" width="50" height="35" class="c-dark" rx="2"/><text x="295" y="166" class="svg-text-micro" text-anchor="middle">ETM*</text>
+                        <rect x="320" y="145" width="50" height="35" class="c-dark" rx="2"/><text x="345" y="166" class="svg-text-micro" text-anchor="middle">PMU</text>
+                    </g>
+
+                    <!-- 2. 取指部件 -->
+                    <g class="svg-block c-yellow" id="mod-fetch" onclick="probe('mod-fetch', '取指部件 (Instruction Fetch)')">
+                        <rect x="45" y="240" width="175" height="190" rx="6"/>
+                        <text x="170" y="320" class="svg-text-title" fill="#eab308" text-anchor="middle" writing-mode="vertical-rl">取指部件</text>
+                        <rect x="55" y="250" width="45" height="35" class="c-dark" rx="3"/>
+                        <text x="77" y="271" class="svg-text-micro" text-anchor="middle">分支引擎</text>
+                        <rect x="105" y="250" width="50" height="35" class="c-dark" rx="3" style="stroke:#eab308; stroke-dasharray: 2;"/>
+                        <text x="130" y="271" class="svg-text-micro" text-anchor="middle" fill="#eab308">分支预测器</text>
+                        <rect x="55" y="295" width="100" height="28" class="c-dark" rx="3"/>
+                        <text x="105" y="313" class="svg-text-micro" text-anchor="middle">L1 I-TLB</text>
+                        <rect x="55" y="330" width="100" height="55" class="c-dark" rx="3"/>
+                        <text x="105" y="355" class="svg-text-micro" text-anchor="middle">L1 ICache</text>
+                        <text x="105" y="372" class="svg-text-micro" text-anchor="middle">64KB</text>
+                        <rect x="155" y="340" width="55" height="70" class="c-dark" rx="3"/>
+                        <text x="182" y="375" class="svg-text-micro" text-anchor="middle">指令队列</text>
+                    </g>
+
+                    <!-- 3. 指令译码 -->
+                    <g class="svg-block c-green" id="mod-decode" onclick="probe('mod-decode', '指令译码与重命名分发部件')">
+                        <rect x="240" y="200" width="190" height="275" rx="6"/>
+                        <text x="335" y="290" class="svg-text-title" fill="#22c55e" text-anchor="middle">指令译码部件</text>
+                        <rect x="250" y="220" width="50" height="35" class="c-dark" rx="3"/><text x="275" y="242" class="svg-text-micro" text-anchor="middle">整数译码器</text>
+                        <rect x="307" y="220" width="50" height="35" class="c-dark" rx="3" style="stroke:#22c55e;"/><text x="332" y="242" class="svg-text-micro" text-anchor="middle" fill="#22c55e">整数重命名</text>
+                        <rect x="364" y="220" width="50" height="35" class="c-dark" rx="3"/><text x="389" y="242" class="svg-text-micro" text-anchor="middle">整数分发</text>
+                        <rect x="250" y="420" width="50" height="42" class="c-dark" rx="3"/><text x="275" y="438" class="svg-text-micro" text-anchor="middle">FP/SIMD</text><text x="275" y="450" class="svg-text-micro" text-anchor="middle">译码器</text>
+                        <rect x="307" y="420" width="50" height="42" class="c-dark" rx="3"/><text x="332" y="438" class="svg-text-micro" text-anchor="middle">FP/SIMD</text><text x="332" y="450" class="svg-text-micro" text-anchor="middle">重命名</text>
+                        <rect x="364" y="420" width="50" height="42" class="c-dark" rx="3"/><text x="389" y="438" class="svg-text-micro" text-anchor="middle">FP/SIMD</text><text x="389" y="450" class="svg-text-micro" text-anchor="middle">分发</text>
+                    </g>
+
+                    <!-- 4. 整数执行 -->
+                    <g class="svg-block c-orange" id="mod-exec" onclick="probe('mod-exec', '整数执行与发射部件 (超标量核心)')">
+                        <rect x="450" y="150" width="260" height="215" rx="6"/>
+                        <text x="680" y="195" class="svg-text-title" fill="#f97316" text-anchor="middle" writing-mode="vertical-rl">整数执行部件</text>
+                        <text x="495" y="380" class="svg-text-micro" fill="#f97316">指令分发部件</text>
+                        <rect x="465" y="185" width="60" height="40" class="c-dark" rx="3"/><text x="495" y="208" class="svg-text-micro" text-anchor="middle">ALU发射队列</text>
+                        <rect x="465" y="295" width="60" height="40" class="c-dark" rx="3"/><text x="495" y="318" class="svg-text-micro" text-anchor="middle">LS发射队列</text>
+                        <rect x="540" y="195" width="65" height="110" class="c-dark" rx="3" style="stroke:#f97316;"/><text x="572" y="245" class="svg-text-micro" text-anchor="middle" fill="#f97316">整数物理</text><text x="572" y="260" class="svg-text-micro" text-anchor="middle" fill="#f97316">寄存器文件</text>
+                        <rect x="620" y="165" width="55" height="24" class="c-dark" rx="2"/><text x="647" y="181" class="svg-text-micro" text-anchor="middle">ALU</text>
+                        <rect x="620" y="195" width="55" height="24" class="c-dark" rx="2"/><text x="647" y="211" class="svg-text-micro" text-anchor="middle">ALU</text>
+                        <rect x="620" y="225" width="55" height="24" class="c-dark" rx="2"/><text x="647" y="241" class="svg-text-micro" text-anchor="middle">ALU</text>
+                        <rect x="620" y="255" width="55" height="24" class="c-dark" rx="2"/><text x="647" y="271" class="svg-text-micro" text-anchor="middle">MDU</text>
+                    </g>
+
+                    <!-- 5. LSU -->
+                    <g class="svg-block c-blue" id="mod-lsu" onclick="probe('mod-lsu', '加载/存储单元 (LSU)')">
+                        <rect x="630" y="295" width="195" height="110" rx="6"/>
+                        <text x="725" y="315" class="svg-text-title" fill="#0ea5e9" text-anchor="middle">加载/存储单元</text>
+                        <rect x="640" y="330" width="45" height="22" class="c-dark" rx="2"/><text x="662" y="345" class="svg-text-micro" text-anchor="middle">LS1</text>
+                        <rect x="640" y="358" width="45" height="22" class="c-dark" rx="2"/><text x="662" y="373" class="svg-text-micro" text-anchor="middle">LS2</text>
+                        <rect x="700" y="330" width="40" height="50" class="c-dark" rx="2"/><text x="720" y="352" class="svg-text-micro" text-anchor="middle">L1</text><text x="720" y="365" class="svg-text-micro" text-anchor="middle">D-TLB</text>
+                        <rect x="750" y="330" width="65" height="50" class="c-dark" rx="2"/><text x="782" y="352" class="svg-text-micro" text-anchor="middle">L1 DCache</text><text x="782" y="367" class="svg-text-micro" text-anchor="middle">64KB</text>
+                    </g>
+
+                    <!-- 6. FPU -->
+                    <g class="svg-block c-red" id="mod-fpu" onclick="probe('mod-fpu', '增强 SIMD 与浮点运算单元')">
+                        <rect x="450" y="425" width="270" height="85" rx="6"/>
+                        <text x="700" y="525" class="svg-text-micro" fill="#ef4444" text-anchor="end">增强 SIMD 与浮点运算单元</text>
+                        <rect x="465" y="445" width="55" height="50" class="c-dark" rx="3"/><text x="492" y="468" class="svg-text-micro" text-anchor="middle">FSU</text><text x="492" y="482" class="svg-text-micro" text-anchor="middle">发射队列</text>
+                        <rect x="535" y="445" width="70" height="50" class="c-dark" rx="3"/><text x="570" y="468" class="svg-text-micro" text-anchor="middle">FP/SIMD物理</text><text x="570" y="482" class="svg-text-micro" text-anchor="middle">寄存器文件</text>
+                        <rect x="620" y="440" width="85" height="28" class="c-dark" rx="2"/><text x="662" y="458" class="svg-text-micro" text-anchor="middle">FSU流水线 1</text>
+                        <rect x="620" y="472" width="85" height="28" class="c-dark" rx="2"/><text x="662" y="490" class="svg-text-micro" text-anchor="middle">FSU流水线 2</text>
+                    </g>
+
+                    <!-- 7. MMU 与总线 -->
+                    <g class="svg-block c-blue" id="mod-mmu" onclick="probe('mod-mmu', 'MMU (内存管理单元)')">
+                        <rect x="280" y="515" width="150" height="30" rx="3"/>
+                        <text x="355" y="534" class="svg-text-title" fill="#0ea5e9" text-anchor="middle">MMU</text>
+                    </g>
+
+                    <g class="svg-block c-gray" id="mod-l2" onclick="probe('mod-l2', '二级存储系统 (含一致性控制部件)')">
+                        <rect x="110" y="555" width="760" height="40" rx="4"/>
+                        <text x="300" y="579" class="svg-text-title" fill="#cbd5e1">第二级存储系统（含一致性控制部件）</text>
+                        <rect x="420" y="562" width="50" height="25" class="c-dark" rx="2"/><text x="445" y="578" class="svg-text-micro" text-anchor="middle">主端口</text>
+                        <text x="445" y="605" class="svg-text-micro" text-anchor="middle" fill="#38bdf8">CHI-E 存储器接口</text>
+                    </g>
+
+                    <!-- 新增：连接到调试部件的连线 -->
+                    <path d="M 295 95 L 295 145" class="svg-bus"/>
+
+                    <!-- 主要数据连线 -->
+                    <path d="M 210 380 L 240 380" class="svg-bus"/>
+                    <path d="M 430 240 L 450 240" class="svg-bus"/>
+                    <path d="M 430 440 L 450 440" class="svg-bus"/>
+                    <path d="M 525 315 L 630 315" class="svg-bus"/>
+                    <path d="M 355 475 L 355 515" class="svg-bus"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="ai-panel">
+            <div class="panel-header">
+                <div>🤖 AI 架构师 (TaiShan 内核专精)</div>
+            </div>
+            
+            <div class="chat-stream" id="chat-stream">
+                <div class="msg ai">
+                    <div class="bubble">
+                        欢迎来到华为<b>鲲鹏 920（TaiShan V110 内核）</b>的微架构全景世界！<br><br>
+                        我们在左侧完整还原了教材中的真实微架构图。请<span style="color:#38bdf8; font-weight:bold;">点击左侧高亮部件</span>，探索现代工业级 CPU 是如何化解流水线瓶颈的。
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompts-zone">
+                <div class="prompts-title">💡 启发式速问：</div>
+                <div class="prompts-container">
+                    <button class="prompt-btn" onclick="askQuestion('什么是超标量？图里的多个 ALU 是干什么的？', 'superscalar')">为什么有3个ALU？(超标量)</button>
+                    <button class="prompt-btn" onclick="askQuestion('重命名和物理寄存器是如何消除数据冒险的？', 'renaming')">寄存器重命名的魔法</button>
+                    <button class="prompt-btn" onclick="askQuestion('性能监控单元 (PMU) 有什么用？', 'pmu')">如何监控性能瓶颈？</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatStream = document.getElementById('chat-stream');
+        
+        const aiKnowledge = {
+            'mod-fetch': `<b>🔍 探测到：取指部件 (Instruction Fetch)</b><br>包含分支引擎、<b>分支预测器 (BPU)</b>、L1 I-TLB 与 64KB 指令缓存。<br><br><b>核心动因：</b>在程序遇到跳转分支时，若等待执行阶段出结果会导致流水线严重断流。分支预测器在此提前预判下一条指令地址，将指令快速填充进<b>指令队列</b>，维持流水线饱和。`,
+            'mod-decode': `<b>🔍 探测到：指令译码与重命名部件 (Decode & Rename)</b><br>包含整数与浮点/SIMD 的“译码 $\\rightarrow$ 重命名 $\\rightarrow$ 分发”三级流水。<br><br><b>核心动因：</b>我们在模块二中手动连绿线解决 RAW 冒险。而在鲲鹏内部，很多冲突是由于通用寄存器名字不够用产生的“假性依赖 (WAR/WAW)”。<b>重命名部件</b>将其动态映射到庞大的底层物理寄存器池，从源头消除了虚假冲突！`,
+            'mod-exec': `<b>🔍 探测到：整数执行与发射部件 (超标量核心)</b><br>包含 ALU/LS 发射队列、<b>整数物理寄存器文件</b>、3个 ALU 以及 1个 MDU (乘除法单元)。<br><br><b>核心动因：</b>这是<b>超标量 (Superscalar)</b> 算力的巅峰体现！单周期可同时向多个独立的 ALU 并行发射多条就绪指令，彻底打破了模块二中“1个节拍只出1个结果”的单线限制。`,
+            'mod-lsu': `<b>🔍 探测到：加载/存储单元 (LSU)</b><br>包含双路访问端口 (LS1/LS2)、L1 数据 TLB 及 64KB 数据缓存 (D-Cache)。<br><br><b>核心动因：</b>真实程序不仅有算术运算，更需频繁读写内存。LSU 拥有独立的 LS 发射队列，支持内存访问的乱序调度与快速命中。`,
+            'mod-fpu': `<b>🔍 探测到：增强 SIMD 与浮点运算单元</b><br>包含 FSU 发射队列、浮点物理寄存器文件及两条并行的 <b>FSU 流水线</b>。<br><br><b>核心动因：</b>专用于处理科学计算、AI 向量矩阵运算等密集型任务，与整数流水线物理隔离、并行不悖。`,
+            'mod-mmu': `<b>🔍 探测到：MMU (内存管理单元) 与二级存储系统</b><br>负责虚拟地址到物理地址的高速转换，并通过 <b>CHI-E 存储器总线接口</b> 与片上缓存一致性网络无缝互通，保证多核数据绝对一致。`,
+            'mod-other': `<b>🔍 探测到：辅助控制与调试系统</b><br>包含通用中断控制器 CPU 接口 (GIC)、通用定时器等，为多任务调度与底层监控提供硬件级支撑。`,
+            
+            // 新增的 PMU 知识点
+            'mod-debug-local': `<b>🔍 探测到：内核本地调试与监控 (Debug/ETM/PMU)</b><br>
+                包含调试接口、ETM (嵌入式跟踪宏单元) 和 <b>PMU (性能监控单元)</b>。<br><br>
+                <b>核心动因：</b>芯片跑得太快，出了 Bug 怎么查？我们在模块二中能肉眼看到流水线的停顿和气泡，而在现实中，工程师就是靠 <b>PMU</b> 像行车记录仪一样，统计 Cache 命中了多少次、流水线卡顿了多少次，从而进行极致的代码性能优化！`,
+
+            'superscalar': `<b>🤖 架构师解答：超标量与多 ALU 的协同</b><br>模块二演示的是“单车道流水线”；而鲲鹏 920 拥有 <b>3 个并行的 ALU</b>，相当于铺设了“三车道高速路”。只要指令之间没有数据依赖，发射队列会把它们同时推入不同 ALU 执行，单核 IPC (每周期指令数) 显著倍增！`,
+            'renaming': `<b>🤖 架构师解答：寄存器重命名与乱序执行</b><br>指令编译器看到的寄存器只有几十个，但硬件底层的<b>物理寄存器文件</b>有上百个！重命名就像给变量换了个独一无二的临时马甲，让没有真依赖的指令插队执行（乱序），真正做到了性能的停顿极限榨取。`,
+            'pmu': `<b>🤖 架构师解答：性能监控单元 (PMU)</b><br>PMU 是集成在 CPU 内部的硬件计数器。你写的代码为什么运行慢？是不是因为数据冒险导致流水线塞满了 NOP 气泡？有了 PMU，你可以用工具（如 perf）直接读取这些底层指标，它是高级程序员进行性能调优的神器！`
+        };
+
+        function closeModal() { document.getElementById('chip-modal').classList.add('hide'); }
+        function openModal() { document.getElementById('chip-modal').classList.remove('hide'); }
+        function clearActive() { document.querySelectorAll('.svg-block').forEach(el => el.classList.remove('active')); }
+
+        function addMessage(text, type) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${type}`;
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'bubble';
+            bubbleDiv.innerHTML = text;
+            msgDiv.appendChild(bubbleDiv);
+            chatStream.appendChild(msgDiv);
+            chatStream.scrollTop = chatStream.scrollHeight;
+        }
+
+        function probe(id, name) {
+            clearActive();
+            const el = document.getElementById(id);
+            if (el) el.classList.add('active');
+            addMessage(`🔍 解剖探测：${name}`, 'user');
+            setTimeout(() => addMessage(aiKnowledge[id] || `已定位至部件：${name}。`, 'ai'), 350);
+        }
+
+        function askQuestion(qText, key) {
+            clearActive();
+            addMessage(qText, 'user');
+            setTimeout(() => addMessage(aiKnowledge[key], 'ai'), 350);
+        }
+    </script>
+</body>
+</html>
